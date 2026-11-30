@@ -13,7 +13,7 @@ console.log("Aliexpress bypass script is running");
 
 loadableContentScripts.push({
     id: "aliexpress-contentScript",
-    css: ["websites/aliexpress/content-script.css"],
+    css: ["websites/aliexpress.com/content-script.css"],
     cssOrigin: "user",
     matches: ["*://*.aliexpress.com/*"],
     runAt: "document_start"
