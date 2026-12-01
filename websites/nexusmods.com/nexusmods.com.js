@@ -12,10 +12,11 @@ console.log("Nexusmods bypass script is running");
 
 loadableContentScripts.push({
     id: "nexusmods-contentScript",
+    css: ["websites/nexusmods.com/content-script.css"],
     js: ["websites/nexusmods.com/content-script.js"],
+    cssOrigin: "user",
     matches: ["*://*.nexusmods.com/*"],
-    runAt: "document_start",
-    allFrames: true
+    runAt: "document_idle"
 });
 
 browser.webRequest.onCompleted.addListener(
@@ -26,48 +27,4 @@ browser.webRequest.onCompleted.addListener(
 
     },
     { urls: ["*://*.nexusmods.com/*", "*://*.nexusmods.com/*?*"], types: ["main_frame", "sub_frame"]}
-);
-
-// Set adult collections as regular
-browser.webRequest.onBeforeRequest.addListener(
-    async function (details) {
-        console.log("Request intercepted:", details.url);
-
-        const filter = browser.webRequest.filterResponseData(details.requestId);
-
-        let decoder = new TextDecoder("utf-8");
-        let encoder = new TextEncoder();
-
-        let response = '';
-        filter.ondata = event => {
-            response += decoder.decode(event.data, { stream: true });
-        };
-
-
-        filter.onstop = async () => {
-            try {
-                setMostRecentSite("nexusmods", details.tabId)
-                const blurSetting = await browser.storage.local.get('nexusmods').then((result) => result['nexusmods']);
-                if(blurSetting == "off"){
-                    filter.write(encoder.encode(response)); // Send back original response
-                    filter.close()
-                    return
-                }
-                let jsonData = JSON.parse(response);
-                jsonData?.data?.collection?.revisions.forEach(revision=>{
-                    revision.adultContent = false
-                })
-                jsonData?.data?.collectionRevision?.adultContent && (jsonData.data.collectionRevision.adultContent = false)
-                filter.write(encoder.encode(JSON.stringify(jsonData)));
-                filter.close()
-            } catch (error) {
-                console.error("Error parsing JSON:", error);
-                filter.write(encoder.encode(response));
-                filter.close();
-            }
-        }
-
-    },
-    { urls: ["*://api.nexusmods.com/*/graphql"] },
-    ["blocking"]
 );

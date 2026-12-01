@@ -8,25 +8,15 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 
-// Override the fetch function, so if the request body includes the JSON variables.viewAdultContent to false, we can change it to true
-(function() {
-    const originalFetch = window.fetch;
-    window.fetch = async function(...args) {
-        const [resource, config] = args;
-        if (config && config.body) {
-            try {
-                const body = JSON.parse(config.body);
-                if (body.variables && body.variables.viewAdultContent === false) {
-                    body.variables.viewAdultContent = true;
-                }
-                if (body?.variables?.filter?.adultContent?.[0]?.value === false) {
-                    delete body.variables.filter.adultContent;
-                }
-                config.body = JSON.stringify(body);
-            } catch (error) {
-                console.error("Error parsing request body:", error);
-            }
-        }
-        return originalFetch.apply(this, args);
-    };
-})();
+fetch("https://api.nexusmods.com/v2/graphql", {
+    "credentials": "include",
+    "headers": {
+        "Accept": "*/*",
+        "Content-Type": "application/json",
+        "X-GraphQL-OperationName": "UpdatePreferences"
+    },
+    "referrer": "https://www.nexusmods.com/",
+    "body": "{\"query\":\"\\n    mutation UpdatePreferences($adult: Boolean, $adultBlurImages: Boolean, $bubbleReply: Boolean, $comments: PreferencesCommentsEnum, $defaultMediaTab: PreferencesDefaultMediaTabEnum, $defaultModsTab: PreferencesDefaultModsTabEnum, $defaultOrder: PreferencesDefaultSortEnum, $defaultSearchType: PreferencesSearchTypeEnum, $defaultSearchView: PreferencesDefaultSearchViewEnum, $disableProfileActivity: Boolean, $displayLastActivity: Boolean, $dlLocation: PreferencesDlLocationEnum, $download: PreferencesDownloadMethodEnum, $imageShowcase: PreferencesImageShowcaseEnum, $defaultMediaTabTimeRange: PreferencesTimeRangeEnum, $defaultModsTabTimeRange: PreferencesTimeRangeEnum, $marketingEmails: Boolean, $notificationsActive: Boolean, $notificationsGameSpecific: Boolean, $reminder: PreferencesReminderEnum, $results: PreferencesResultsEnum, $subfeedsActivityTracked: Boolean, $subfeedsActivityYour: Boolean, $subfeedsAuthorTracked: Boolean, $subfeedsCommentsTracked: Boolean, $subfeedsCommentsYour: Boolean) {\\n  updatePreferences(\\n    adult: $adult\\n    adultBlurImages: $adultBlurImages\\n    bubbleReply: $bubbleReply\\n    comments: $comments\\n    defaultMediaTab: $defaultMediaTab\\n    defaultModsTab: $defaultModsTab\\n    defaultMediaTabTimeRange: $defaultMediaTabTimeRange\\n    defaultModsTabTimeRange: $defaultModsTabTimeRange\\n    defaultOrder: $defaultOrder\\n    defaultSearchType: $defaultSearchType\\n    defaultSearchView: $defaultSearchView\\n    disableProfileActivity: $disableProfileActivity\\n    displayLastActivity: $displayLastActivity\\n    dlLocation: $dlLocation\\n    download: $download\\n    imageShowcase: $imageShowcase\\n    marketingEmails: $marketingEmails\\n    notificationsActive: $notificationsActive\\n    notificationsGameSpecific: $notificationsGameSpecific\\n    reminder: $reminder\\n    results: $results\\n    subfeedsActivityTracked: $subfeedsActivityTracked\\n    subfeedsActivityYour: $subfeedsActivityYour\\n    subfeedsAuthorTracked: $subfeedsAuthorTracked\\n    subfeedsCommentsTracked: $subfeedsCommentsTracked\\n    subfeedsCommentsYour: $subfeedsCommentsYour\\n  ) {\\n    success\\n  }\\n}\\n    \",\"variables\":{\"adult\":true,\"adultBlurImages\":false},\"operationName\":\"UpdatePreferences\"}",
+    "method": "POST",
+    "mode": "cors"
+});
