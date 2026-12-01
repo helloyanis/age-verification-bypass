@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "Age verification bypass",
-    "version": "1.4.3",
+    "version": "1.4.4",
     "description": "Skips the age verification screens on various platforms!",
     "author": "🦊 helloyanis",
     "developer": {
@@ -49,6 +49,8 @@
             "websites/freshnewfaces.club/freshnewfaces.club.js",
             "websites/latinaspy.com/latinaspy.com.js",
             "websites/mewe.com.js",
+            "websites/nexusmods.com/nexusmods.com.js",
+            "websites/onlyfans.com.js",
             "websites/pimpbunny.com/pimpbunny.com.js",
             "websites/reddit.com/reddit.com.js",
             "websites/redgifs.com.js",

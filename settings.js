@@ -28,6 +28,7 @@ async function initializeSettings() {
         'freshnewfaces': "on",
         'latinaspy': "on",
         'mewe': "on",
+        'nexusmods': "on",
         'pimpbunny': "on",
         'reddit': "blur",
         'redgifs': "on",

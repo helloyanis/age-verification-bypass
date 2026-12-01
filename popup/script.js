@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 })
 
 async function initSettingUI(){
-    const settings = ['agechecker', 'agego', 'ageverif', 'ageverification.org', 'aliexpress', 'angelogodshackxxx', 'bsky', 'cosxplay', 'discord', 'erome', 'freshnewfaces', 'latinaspy', 'mewe', 'pimpbunny', 'reddit', 'redgifs', 'spankbang', 'veriff', 'watchpeopledie'];
+    const settings = ['agechecker', 'agego', 'ageverif', 'ageverification.org', 'aliexpress', 'angelogodshackxxx', 'bsky', 'cosxplay', 'discord', 'erome', 'freshnewfaces', 'latinaspy', 'mewe', 'nexusmods', 'pimpbunny', 'reddit', 'redgifs', 'spankbang', 'veriff', 'watchpeopledie'];
     await browser.storage.local.get(settings).then((result) => {
         settings.forEach(setting => {
             const value = result[setting];

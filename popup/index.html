@@ -23,8 +23,6 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
         <h1>Please enable JavaScript for this add-on to work.</h1>
     </div>
     <div id="main" style="display: none;">
-        <h1>Age verification bypass</h1>
-        <p>The add-on is running!</p>
         <div class="surface important">
             <p>Sometimes, the add-on itself can not bypass age verification, but there is a known workaround. You can
                 get a notification when such a workaround is available.</p>
@@ -48,6 +46,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
             <option value="freshnewfacesSetting">freshnewfaces.club</option>
             <option value="latinaspySetting">latinaspy.com</option>
             <option value="meweSetting">mewe.com</option>
+            <option value="nexusmodsSetting">Nexusmods</option>
             <option value="pimpbunnySetting">pimpbunny.com</option>
             <option value="redditSetting">Reddit (reddit.com)</option>
             <option value="redgifsSetting">Redgifs (redgifs.com)</option>
@@ -171,6 +170,15 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 </select>
             </div>
 
+            <div class="setting" id="nexusmodsSetting">
+                <label for="nexusmodsBehaviorSelect">Nexusmods.com behavior:</label>
+                <select id="nexusmodsBehaviorSelect" name="nexusmods" settingChange>
+                    <option value="on">Bypass enabled</option>
+                    <option value="off">Bypass disabled</option>
+                </select>
+                <div class="surface important">The bypass will make adult themed mods show unblurred as non-adult themed mods. It will also force the "Unhide adult content" option on the media page.</div>
+            </div>
+
             <div class="setting" id="pimpbunnySetting">
                 <label for="pimpbunnyBehaviorSelect">Pimpbunny.com behavior:</label>
                 <select id="pimpbunnyBehaviorSelect" name="pimpbunny" settingChange>
@@ -255,6 +263,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 href="https://furries.club/@helloyanis">follow me
                 on Mastodon</a>!</p>
     </div>
+    <p>Like the add-on? <a href="https://addons.mozilla.org/addon/age-verification-bypass?utm_source=inapp">Give a rating</a>, or <a href="https://ko-fi.com/helloyanis">buy me a coffee</a>! This add-on is free, open source, and will always be. If you paid for this, request a refund!</p>
     <script src="script.js"></script>
 </body>
 
