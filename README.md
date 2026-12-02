@@ -30,6 +30,7 @@
 | **[Freshnewfaces.club](https://freshnewfaces.club)** | ✅ Fully bypassed | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/freshnewfaces) |
 | **[Latinaspy.com](https://latinaspy.com)** | ✅ Fully bypassed | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/latinaspy) |
 | **[Mewe](https://mewe.com)** | ✅ Fully bypassed | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/mewe) |
+| **[Nexusmods](https://www.nexusmods.com)** | ✳️ Partial (can't view adult themed mods) | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/nexusmods) |
 | **[Pimpbunny](https://pimpbunny.com)** | ✅ Fully bypassed | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/pimpbunny) |
 | **[Reddit](https://reddit.com)** | ✳️ Partial (Conditions need to be met for the bypass to work) | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/reddit) |
 | **[Redgifs](https://redgifs.com)** | ✅ Fully bypassed | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/redgifs) |

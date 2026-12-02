@@ -32,7 +32,7 @@ browser.webRequest.onBeforeRequest.addListener(
             const notificationOptions = {
                 type: "basic",
                 title: "You can bypass this age verification",
-                message: "You can use the Tor browser to bypass the age verification on this site. Click this notification to download Tor.",
+                message: "This blocked is IP-based, and cannot be bypassed by the extension. You can use the Tor browser to bypass the age verification on this site. Click this notification to download Tor.",
                 contextMessage: "This notification was shown by the Age Verification Bypass extension. To disable them, click the extension icon and uncheck the 'Show notification when a bypass is known for a site you visit' option.",
             };
 
