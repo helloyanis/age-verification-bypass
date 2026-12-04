@@ -10,6 +10,8 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 (() => {
     if (window.__discordGatewayInterceptorInstalled) return;
     window.__discordGatewayInterceptorInstalled = true;
+    messagelogs = {}
+    let isAlreadyAdult = false
 
     if (!window.pako) {
         console.error("[Age verification bypass] Pako is missing!");
@@ -111,14 +113,95 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 
         switch (packet.t) {
             case "READY":
+                if(d.user.age_verification_status == 3 || d.user.age_verification_status == 4) {
+                    isAlreadyAdult = true
+                } else {
+                    isAlreadyAdult = false
+                }
                 d.user.age_verification_status = 3;
                 d.user.nsfw_allowed = true;
-                console.log("[Age verification bypass] READY event modified:", d.user);
+                if(!isAlreadyAdult){
+                    console.log("[Age verification bypass] Spoofing NSFW permissions for all channels in all guilds");
+                    d.guilds.forEach(guild=>{
+                        guild.channels.forEach(channel=>{
+                            if(channel.nsfw) {
+                                console.log("[Age verification bypass] Spoofing NSFW permissions for channel:", channel.id, "in guild:", guild.id);
+                                // Spoof the "Restrict message history" permissions
+                                if(channel.permission_overwrites.length == 0) {
+                                    channel.permission_overwrites[0] = {
+                                        allow: "0",
+                                        deny: 0x10000.toString(),
+                                        id: guild.roles[0].id,
+                                        type: 0
+                                    }
+                                } else {
+                                    // Edit all role overwrites to deny 0x10000
+                                    channel.permission_overwrites.forEach(overwrite=>{
+                                        overwrite.deny = (parseInt(overwrite.deny) | 0x10000).toString()
+                                    })
+                                }
+                            }
+                        })
+                    })
+                }
+                console.log("[Age verification bypass] READY event modified:", d);
                 break;
             case "USER_UPDATE":
+                if(d.age_verification_status == 3 || d.age_verification_status == 4) {
+                    isAlreadyAdult = true
+                } else {
+                    isAlreadyAdult = false
+                }
                 d.age_verification_status = 3;
                 d.nsfw_allowed = true;
                 console.log("[Age verification bypass] USER_UPDATE event modified:", d);
+                break;
+            case "CHANNEL_CREATE":
+                if(d.nsfw) {
+                    // Spoof the "Restrict message history" permissions
+                    if(d.permission_overwrites.length == 0) {
+                        d.permission_overwrites[0] = {
+                            allow: "0",
+                            deny: 0x10000.toString(),
+                            id: d.guild_id,
+                            type: 0
+                        }
+                    } else {
+                        // Edit all role overwrites to deny 0x10000
+                        d.permission_overwrites.forEach(overwrite=>{
+                            overwrite.deny | 0x10000 && (overwrite.deny = (parseInt(overwrite.deny) | 0x10000).toString())
+                        })
+                    }
+                }
+                console.log("[Age verification bypass] CHANNEL_CREATE event modified:", d);
+                break;
+            case "CHANNEL_UPDATE":
+                if(d.nsfw) {
+                    // Spoof the "Restrict message history" permissions
+                    if(d.permission_overwrites.length == 0) {
+                        d.permission_overwrites[0] = {
+                            allow: "0",
+                            deny: "22",
+                            id: d.guild_id,
+                            type: 0
+                        }
+                    } else {
+                        // Edit all role overwrites to deny 0x10000
+                        d.permission_overwrites.forEach(overwrite=>{
+                            overwrite.deny = (parseInt(overwrite.deny) | 0x10000).toString()
+                        })
+                    }
+                }
+                console.log("[Age verification bypass] CHANNEL_UPDATE event modified:", d);
+                break;
+            case "MESSAGE_CREATE":
+                if(!messagelogs[d.channel_id]) {
+                    messagelogs[d.channel_id] = []
+                }
+                messagelogs[d.channel_id].unshift(d)
+                if(messagelogs[d.channel_id].length > 100) {
+                    messagelogs[d.channel_id].pop()
+                }
                 break;
             default:
                 break;
@@ -171,7 +254,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
         const packet = JSON.parse(decodedText);
 
         // Log the original decoded payload (debug)
-        // console.log("incoming", packet);
+        console.log("incoming", packet);
 
         modifyGatewayPayload(packet);
 

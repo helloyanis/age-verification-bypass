@@ -129,13 +129,17 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
             <div class="setting" id="discordSetting">
                 <label for="discordBehaviorSelect">Discord behavior:</label>
                 <select id="discordBehaviorSelect" name="discord" settingChange>
-                    <option value="fullVersionSpoof">Enable version spoofing, don't load quests (Default. Harder for
-                        Discord to detect this add-on's usage)</option>
-                    <option value="questFix">Enable version spoofing, fix quests loading (⚠️ Easier for Discord to
-                        detect this add-on's usage)</option>
+                    <option value="on">Bypass enabled</option>
                     <option value="off">Disable bypass (Enable this if you are already verified on Discord)</option>
                 </select>
-                <div class="surface important">Discord has set up more restrictions in some regions, mainly the UK, Australia and Brazil. If you are hit with a "Messages failed to load" error in NSFW channels, use a VPN to go out of these countries!</div>
+                <div class="surface important">‼️ The previous Discord bypass method has been patched out and is no longer working!<br>This new version uses a new, less effective method :
+                    <ul>
+                        <li>The Discord bypass may <b>not work on mobile</b> (Firefox Android).</li>
+                        <li>In NSFW channels, <b>only messages</b> (and posts in forums) <b>that are sent after you check the channel once</b> can be loaded, so you can't view old messages in NSFW channels.</li>
+                        <li>You <b>can't join NSFW servers</b>, they will error out when trying to join</li>
+                        <li>You <b>can't ask to talk</b> in stage channels. It will appear as if you requested to talk, but your request won't appear anywhere.</li>
+                        <li>Discord will display "You do not have permission to see post history" on all NSFW channels, even if you should have that permission.</li>
+                    </ul>
             </div>
 
             <div class="setting" id="eromeSetting">

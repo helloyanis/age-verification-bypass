@@ -23,7 +23,7 @@ async function initializeSettings() {
         "angelogodshackxxx": "on",
         'bsky': "media",
         'cosxplay': "on",
-        'discord': "fullVersionSpoof",
+        'discord': "off",
         'erome': "on",
         'freshnewfaces': "on",
         'latinaspy': "on",

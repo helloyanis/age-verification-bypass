@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "Age verification bypass",
-    "version": "1.4.6",
+    "version": "1.4.7",
     "description": "Skips the age verification screens on various platforms!",
     "author": "🦊 helloyanis",
     "developer": {
@@ -62,6 +62,12 @@
             "websites/xhamster.com.js"
         ]
     },
+    "web_accessible_resources": [
+        {
+        "resources": ["websites/discord.com/emptyresponse.json"],
+        "matches": ["*://discord.com/*"]
+        }
+    ],
     "action": {
         "default_icon": "icon.svg",
         "default_title": "Age verification bypass",

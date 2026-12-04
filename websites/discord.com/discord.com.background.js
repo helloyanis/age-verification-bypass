@@ -18,27 +18,21 @@ loadableContentScripts.push({
     allFrames: true
 });
 
-browser.webRequest.onBeforeSendHeaders.addListener(
+
+browser.webRequest.onHeadersReceived.addListener(
     async function (details) {
         setMostRecentSite("discord", details.tabId)
-        let discordSetting = await browser.storage.local.get('discord').then((result) => result['discord']);
-
-        if(((details.url === "https://discord.com/api/v9/quests/@me") && discordSetting === "questFix") || discordSetting === "off") return console.log("Bypassed version spoof as per user preference"); // Skip checking for quests
-        
-        console.log("Request intercepted:", details.url);
-
-        // For discord to send messages, need to spoof header to an old version that dodn't have age checks
-
-        for (const header of details.requestHeaders) {
-            if (header.name.toLowerCase() === "x-super-properties") {
-                let decodedHeader = JSON.parse(atob(header.value))
-                // Spoof client to old version, credit to https://github.com/etsycom/Discord-Age-Verification-Bypass for finding!
-                decodedHeader.client_build_number = 6000
-                header.value = btoa(JSON.stringify(decodedHeader))
-            }
+        const discordSetting = await browser.storage.local.get('discord').then((result) => result['discord']);
+        if(discordSetting == "off") {
+            return
         }
-        return { requestHeaders: details.requestHeaders };
+        if(details.statusCode == 403 ) {
+        return {
+            redirectUrl:
+                browser.runtime.getURL("/websites/discord.com/emptyresponse.json"),
+            };
+        }
     },
-    { urls: ["*://discord.com/api/*"] },
-    ["blocking", "requestHeaders"]
+    { urls: ["*://discord.com/api/*/channels/*/messages?*"] },
+    ["blocking", "responseHeaders"]
 );

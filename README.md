@@ -25,7 +25,7 @@
 | **[AliExpress](https://aliexpress.com/)** | ✅ Fully bypassed | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/aliexpress) |
 | **[AngeloGodshack](https://angelogodshackxxx.com/)** | ✅ Fully bypassed | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/angelogodshack) |
 | **[Bluesky](https://bsky.app)** | ✅ Fully bypassed | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/bsky) |
-| **[Discord](https://discord.com)** | ✳️ Partial (almost full) | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/discord) |
+| **[Discord](https://discord.com)** | ❗ Partial (Most of it got patched out) | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/discord) |
 | **[Erome.com](https://erome.com)** | ✅ Fully bypassed | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/erome) |
 | **[Freshnewfaces.club](https://freshnewfaces.club)** | ✅ Fully bypassed | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/freshnewfaces) |
 | **[Latinaspy.com](https://latinaspy.com)** | ✅ Fully bypassed | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/latinaspy) |
