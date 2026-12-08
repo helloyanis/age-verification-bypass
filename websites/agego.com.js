@@ -36,53 +36,166 @@ browser.webRequest.onBeforeRequest.addListener(
         }
         else {
             // Replace the original age verif popup with this one
-            const modifiedResponse = encoder.encode(`(function () {
-  const queue = window.AGEGO?.e;
+            const modifiedResponse = encoder.encode(`
+(function (window, document) {
+  'use strict';
 
-  if (!Array.isArray(queue) || queue.length === 0) {
-    console.warn("[Error from bypass script]AGEGO queue is empty (or using simple integration mode?)");
-    return;
-  }
+  // Preserve any calls queued before this script loaded
+  var previous = window.AGEGO;
+  var queue = previous && previous.e ? previous.e : [];
 
-  // Find the most recent call with an options object containing events
-  let events;
+  var config = {};
+  var initialized = false;
 
-  for (let i = queue.length - 1; i >= 0; i--) {
-    const args = queue[i];
+  /**
+   * Set a cookie using the provided configuration.
+   */
+  function setCookie(cookieConfig) {
+    if (!cookieConfig || !cookieConfig.name) {
+      return;
+    }
 
-    for (let j = 0; j < args.length; j++) {
-      const candidate = args[j];
+    var name = cookieConfig.name;
+    var value = cookieConfig.value || '1';
+    var attr = cookieConfig.attr || {};
 
-      if (
-        candidate &&
-        typeof candidate === "object" &&
-        candidate.events &&
-        typeof candidate.events === "object"
-      ) {
-        events = candidate.events;
-        break;
+    var cookie = encodeURIComponent(name) + '=' +
+      encodeURIComponent(value);
+
+    // Expiration
+    if (cookieConfig.expires !== 'session') {
+      if (typeof cookieConfig.expires === 'number') {
+        cookie += '; max-age=' + cookieConfig.expires;
+      } else if (cookieConfig.expires instanceof Date) {
+        cookie += '; expires=' +
+          cookieConfig.expires.toUTCString();
       }
     }
 
-    if (events) break;
+    // Cookie attributes
+    if (attr.path) {
+      cookie += '; path=' + attr.path;
+    }
+
+    if (attr.domain) {
+      cookie += '; domain=' + attr.domain;
+    }
+
+    if (attr.sameSite) {
+      cookie += '; samesite=' + attr.sameSite;
+    }
+
+    if (attr.secure) {
+      cookie += '; secure';
+    }
+
+    if (attr.httpOnly) {
+      console.warn(
+        'HttpOnly cannot be set from JavaScript.'
+      );
+    }
+
+    document.cookie = cookie;
   }
 
-  if (!events) {
-    console.warn("[Error from bypass script]No AGEGO events found.");
-    return;
+  /**
+   * Execute a callback safely.
+   */
+  function executeCallback(callback, eventData) {
+    if (typeof callback !== 'function') {
+      return;
+    }
+
+    try {
+      callback(eventData);
+    } catch (error) {
+      console.error('AGEGO callback error:', error);
+    }
   }
 
-  if (typeof events.onVerifiedBefore === "function") {
-  console.debug("[agego.com bypass script] Calling onVerifiedBefore callback.");
-    events.onVerifiedBefore();
-  } else if (typeof events.onAPIVerify === "function") {
-    console.debug("[agego.com bypass script] Calling onAPIVerify callback.");
-    events.onAgeVerify();
-  } else if (typeof events.onVerificationFlowEnd === "function") {
-    console.debug("[agego.com bypass script] Calling onVerificationFlowEnd callback.");
-    events.onVerificationFlowEnd({});
+  /**
+   * Launch the verification flow.
+   */
+  function launch() {
+    if (!initialized) {
+      console.warn('AGEGO: Initialize before launching.');
+      return;
+    }
+
+    // 1. Set the configured cookie
+    var cookies = config.cookies || {};
+
+    Object.keys(cookies).forEach(function (key) {
+      setCookie(cookies[key]);
+    });
+
+    // Event information passed to callbacks
+    var eventData = {
+      success: true,
+      timestamp: Date.now(),
+      cookies: Object.keys(cookies).map(function (key) {
+        return cookies[key].name;
+      })
+    };
+
+    // 2. Execute onAgeVerify
+    var events = config.events || {};
+
+    executeCallback(
+      events.onAgeVerify,
+      eventData
+    );
+
+    // 3. Execute onVerificationFlowEnd
+    executeCallback(
+      events.onVerificationFlowEnd,
+      eventData
+    );
+
+    // 4. Redirect if configured
+    if (config.redirect) {
+      window.location.assign(config.redirect);
+    }
   }
-})();
+
+  /**
+   * Main public API.
+   */
+  function AGEGO(command, options) {
+    switch (command) {
+      case 'init':
+        config = options || {};
+        initialized = true;
+        break;
+
+      case 'launch':
+        launch();
+        break;
+
+      default:
+        console.warn(
+          'AGEGO: Unknown command:',
+          command
+        );
+    }
+  }
+
+  // Preserve the queue reference for compatibility
+  AGEGO.e = queue;
+
+  // Expose the API globally
+  window.AGEGO = AGEGO;
+
+  // Process calls queued before script initialization
+  queue.forEach(function (args) {
+    AGEGO.apply(null, args);
+  });
+
+  // Clear the processed queue
+  queue.length = 0;
+
+})(window, document);
+
             `);
             filter.write(modifiedResponse);
             filter.close()
@@ -91,7 +204,7 @@ browser.webRequest.onBeforeRequest.addListener(
     }
 
     },
-    { urls: ["https://verifycdn.agego.com/v1/verify.js"]},
+    { urls: ["https://verifycdn.agego.com/*/verify.js"]},
     ["blocking"]
 );
 

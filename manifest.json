@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "Age verification bypass",
-    "version": "1.4.9",
+    "version": "1.4.10",
     "description": "Skips the age verification screens on various platforms!",
     "author": "🦊 helloyanis",
     "developer": {
@@ -45,6 +45,7 @@
             "websites/bsky.app.js",
             "websites/cosxplay.com.js",
             "websites/discord.com/discord.com.background.js",
+            "websites/eporner.com.js",
             "websites/erome.com/erome.com.js",
             "websites/freshnewfaces.club/freshnewfaces.club.js",
             "websites/latinaspy.com/latinaspy.com.js",
@@ -59,7 +60,8 @@
             "websites/veriff.me.js",
             "websites/watchpeopledie.tv.js",
             "websites/x.com.js",
-            "websites/xhamster.com.js"
+            "websites/xhamster.com.js",
+            "websites/xnxx.com.js"
         ]
     },
     "web_accessible_resources": [

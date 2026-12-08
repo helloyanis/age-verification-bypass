@@ -36,6 +36,7 @@ async function initializeSettings() {
         'veriff': "on",
         'watchpeopledie': "on",
         'twitter': "home&following&search&bookmarks&profile",
+        'xnxx': "on",
         'mostRecentSite': "agechecker"
     };
     browser.storage.local.get(Object.keys(defaultValues)).then((result) => {

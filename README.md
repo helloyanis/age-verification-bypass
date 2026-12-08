@@ -38,6 +38,7 @@
 | **[Veriff](https://veriff.com)** | ❗ Partial (Not expected to work!) | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/veriff) |
 | **[Watchpeopledie.tv](https://watchpeopledie.tv)** | ✳️ Partial (Can't play videos) | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/watchpeopledie) |
 | **[X / Twitter](https://x.com)** | ✳️ Partial (Conditions need to be met for the bypass to work) | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/x) |
+| **[xnxx](https://xnxx.com)** | ✅ Fully bypassed | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/xnxx) |
 |  |  |  |
 
 > [!NOTE]
