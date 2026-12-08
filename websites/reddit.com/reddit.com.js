@@ -35,7 +35,7 @@ browser.storage.local.get('reddit').then((result) => {
 browser.webRequest.onCompleted.addListener(
     async function (details) {
         if(details.tabId === -1) return; // Ignore requests not associated with a tab
-        setMostRecentSite("reddit", details.tabId)
+        setMostRecentSite("reddit", details.tabId, "!!");
     },
     { urls: ["*://*.reddit.com/*"] },
     []
