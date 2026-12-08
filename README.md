@@ -41,7 +41,7 @@
 |  |  |  |
 
 > [!NOTE]
-> Have enough of ID age verification? Check out [this European Citizen's Initiative](https://furries.club/@helloyanis/117212986487046806) asking to stop killing the internet!
+> Have enough of ID age verification? Check out [this European Citizen's Initiative](https://stopkillingtheinternet.com) asking to stop killing the internet!
 
 # Why do you do this?
 
@@ -69,9 +69,9 @@ The extension can inject a script into the page that will remove the elements li
 
 ## Want to check out some more of my stuff?
 
-<a rel="me" href="https://furries.club/@helloyanis">Follow me on Mastodon</a>
+<a rel="me" href="https://meow.social/@helloyanis">Follow me on Mastodon</a>
 
-<meta name="fediverse:creator" content="@helloyanis@furries.club">
+<meta name="fediverse:creator" content="@helloyanis@meow.social">
 
 ## Third party libraries
 
