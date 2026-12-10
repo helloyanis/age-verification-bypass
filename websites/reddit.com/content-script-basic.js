@@ -18,7 +18,6 @@ const observer = new MutationObserver((mutationsList, observer) => {
             if (blurElement) {
                 blurElement.remove();
                 document.body.classList.remove("rpl-scroll-lock");
-                observer.disconnect(); // Stop observing after the element is removed
                 break;
             }
         }
