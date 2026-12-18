@@ -32,7 +32,7 @@ browser.webRequest.onBeforeRequest.addListener(
           // Also set the badge to "OK"
           agecheckerSetting === "off" ? browser.action.setBadgeText({ text: "OFF", tabId: details.tabId }) : browser.action.setBadgeText({ text: "OK", tabId: details.tabId });
       
-        if (agecheckerSetting == "off"){
+        if (agecheckerSetting == "off" || agecheckerSetting == "showPopup"){
           filter.write(encoder.encode(response)); // Send back original response
           filter.close()
         }
@@ -130,6 +130,6 @@ browser.webRequest.onBeforeRequest.addListener(
     }
 
   },
-  { urls: ["https://api.agechecker.net/v1/create", "https://sa.agechecker.net/ac_create"] },
+  { urls: ["https://api.agechecker.net/v1/create", "https://sa.agechecker.net/ac_create", "https://api.agechecker.net/v1/status/*"] },
   ["blocking"]
 );
