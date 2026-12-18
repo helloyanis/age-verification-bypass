@@ -1,11 +1,14 @@
 > [!IMPORTANT]
-> The extension is currently **Disabled by Mozilla**! Please check [this post](https://meow.social/@helloyanis/117789319903751834) for why this happened and how to install the extension anyways (PC only).
+> The extension is currently **Disabled by Mozilla**! Please check [this post](https://meow.social/@helloyanis/117789319903751834) for why this happened.
+> To install the extension on PC, 
+> - Download `addon.xpi` from the [GitHub releases](https://github.com/helloyanis/age-verification-bypass/releases) (by clicking on the file on Firefox)
+> - For Firefox Android, this will not install it but download a file. Follow [these steps](https://extensionworkshop.com/documentation/publish/install-self-distributed/), section `Install add-on from file on Android` with the .xpi file linked above.
 
 # How to use
 
 - ~~[Download the extension on Firefox](https://addons.mozilla.org/addon/age-verification-bypass?utm_source=github_readme)~~, or the [releases page](https://github.com/helloyanis/agechecker.net-bypass/releases/latest). It will only work on Firefox and Firefox-based browsers, like Tor or Librewolf. It will NOT work on Chrome, even if you sideload it.
 
-<a href="https://addons.mozilla.org/addon/age-verification-bypass?utm_source=github_readme"><img src="https://blog.mozilla.org/addons/files/2020/04/get-the-addon-fx-apr-2020.svg" alt="drawing" width="200"/></a>
+<!--<a href="https://addons.mozilla.org/addon/age-verification-bypass?utm_source=github_readme"><img src="https://blog.mozilla.org/addons/files/2020/04/get-the-addon-fx-apr-2020.svg" alt="drawing" width="200"/></a>-->
 
 - Make sure it is allowed to run on all websites (or at least on the website you are trying to use it on), and in private browsing mode if you use it, from the extension settings.
 - Try to access a page gated by age verification, you will be directly let through. You can try on [ageChecker's demo page](https://agechecker.net/demo)
