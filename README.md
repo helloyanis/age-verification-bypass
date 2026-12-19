@@ -2,7 +2,7 @@
 > The extension is currently **de-listed from AMO (the add-ons store)**! Please check [this post](https://meow.social/@helloyanis/117789319903751834) for why this happened.
 > To install the extension on PC, 
 > - Download `addon.xpi` from the [GitHub releases](https://github.com/helloyanis/age-verification-bypass/releases) (by clicking on the file on Firefox)
-> - For Firefox Android, this will not install it but download a file. Follow [these steps](https://extensionworkshop.com/documentation/publish/install-self-distributed/), section `Install add-on from file on Android` with the .xpi file linked above.
+> - For Firefox Android, this will not install it but download a file. Follow [these steps](https://extensionworkshop.com/documentation/publish/install-self-distributed/#install-addon-from-file-android), section `Install add-on from file on Android` with the .xpi file linked above.
 
 # How to use
 
