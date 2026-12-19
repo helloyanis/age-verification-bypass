@@ -44,6 +44,7 @@ browser.webRequest.onBeforeRequest.addListener(
             try {
                 let jsonData = JSON.parse(response);
                 jsonData.blocked = false;
+                jsonData.country = "DE" // Now redgif specifically checks if the country is GB
                 filter.write(encoder.encode(JSON.stringify(jsonData)));
                 filter.close()
                 console.log("Modified JSON data:", jsonData);

@@ -39,7 +39,7 @@
 | **[Nexusmods](https://www.nexusmods.com)** | ✳️ Partial (can't view adult themed mods) | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/nexusmods) |
 | **[Pimpbunny](https://pimpbunny.com)** | ✅ Fully bypassed | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/pimpbunny) |
 | **[Reddit](https://reddit.com)** | ✳️ Partial (Conditions need to be met for the bypass to work) | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/reddit) |
-| **[Redgifs](https://redgifs.com)** | ✅ Fully bypassed | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/redgifs) |
+| **[Redgifs](https://redgifs.com)** | ❗ Fully bypassed, but in a **pre-release version** currently only available for PC as a temporary add-on | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/redgifs) |
 | **[Spankbang](https://spankbang.com)** | ✅ Fully bypassed | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/spankbang) |
 | **[Veriff](https://veriff.com)** | ❗ Partial (Not expected to work!) | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/veriff) |
 | **[Watchpeopledie.tv](https://watchpeopledie.tv)** | ✳️ Partial (Can't play videos) | [See wiki for this site](https://github.com/helloyanis/age-verification-bypass/wiki/watchpeopledie) |
